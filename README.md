@@ -45,9 +45,13 @@ npm run check
 
 This runs TypeScript, ESLint, and a production build.
 
+## Client Review Document
+
+For a non-technical walkthrough of the full student journey, see `CLIENT_STUDENT_JOURNEY.md`.
+
 ## Mock Login Accounts
 
-Use any of these emails on the login page. Password is not validated in Phase 1.
+Use any of these emails on the login page. Password is not validated in the mock auth flow. See `DEMO_USERS.md` for what each account can test.
 
 | Role | Email |
 | --- | --- |
@@ -68,6 +72,8 @@ To connect Supabase later:
 4. Replace the mock auth functions in `src/lib/auth.ts` with Supabase Auth.
 5. Replace mock data reads in `src/lib/mock-data.ts` and gradebook operations in `src/lib/gradebook.ts` with typed Supabase queries.
 6. Route sensitive mutations through `src/lib/audit.ts` so they create records in `audit_logs`.
+
+Detailed module mapping and storage notes are in `docs/supabase-migration.md`.
 
 ## Phase 2 Gradebook
 

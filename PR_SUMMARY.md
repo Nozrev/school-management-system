@@ -18,6 +18,7 @@
 - Student payment dashboard with QR instructions and proof submission.
 - Admin payment proof review with approval, rejection, status updates, and audit logs.
 - Enrollment review actions for accepted, enrolled, rejected, and archived application states.
+- Client-facing student journey document for school decision-makers.
 
 ## How To Run Locally
 
@@ -71,3 +72,7 @@ npm run check
 - School-aware user provisioning for Admin, Teacher, and Student users.
 - Database-backed grade encoding, CSV import persistence, and server-side audit logging.
 - Supabase Storage-backed payment proof uploads and database-backed payment proof review.
+
+## Client Review Document
+
+- Added `CLIENT_STUDENT_JOURNEY.md` for a non-technical walkthrough from registration through enrollment, grading, payments, proposed clearance, and graduation.
