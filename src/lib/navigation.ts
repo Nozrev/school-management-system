@@ -3,6 +3,7 @@ import {
   CalendarDays,
   ClipboardCheck,
   FileText,
+  FileUp,
   GraduationCap,
   LayoutDashboard,
   LibraryBig,
@@ -31,6 +32,7 @@ export function getNavigation(role: UserRole) {
     return [
       ...base,
       ...setupLinks,
+      { href: "/dashboard/admin/grades", label: "Grade Records", icon: ClipboardCheck },
       { href: "/dashboard/admin/students/review", label: "Student Review", icon: ListChecks },
       { href: "/dashboard/admin/audit-logs", label: "Audit Logs", icon: ScrollText }
     ];
@@ -47,12 +49,15 @@ export function getNavigation(role: UserRole) {
   if (role === "Teacher") {
     return [
       ...base,
-      { href: "/dashboard/teacher", label: "Assignments", icon: FileText }
+      { href: "/dashboard/teacher", label: "Assignments", icon: FileText },
+      { href: "/dashboard/teacher/grades", label: "Grade Entry", icon: ClipboardCheck },
+      { href: "/dashboard/teacher/import-history", label: "Import History", icon: FileUp }
     ];
   }
 
   return [
     ...base,
-    { href: "/dashboard/student", label: "Student Home", icon: GraduationCap }
+    { href: "/dashboard/student", label: "Student Home", icon: GraduationCap },
+    { href: "/dashboard/student/grades", label: "My Grades", icon: BookOpen }
   ];
 }

@@ -17,6 +17,9 @@ export default function AdminDashboardPage() {
       <section className="rounded-md border border-slate-200 bg-white p-5">
         <h2 className="text-lg font-semibold text-ink">Setup</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <Link href="/dashboard/admin/grades" className="rounded-md border border-slate-200 p-4 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
+            Grade Records
+          </Link>
           {setupLinks.map((link) => (
             <Link key={link.href} href={link.href} className="rounded-md border border-slate-200 p-4 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
               {link.label}

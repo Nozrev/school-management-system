@@ -6,7 +6,7 @@ Phase 1 is a Next.js foundation for a multi-school management system. It include
 
 The only roles are Student, Teacher, Admin, and SuperAdmin.
 
-Phase 1 intentionally does not include Parent access, attendance tracking, messaging, or CSV import.
+Phase 2 intentionally still does not include Parent access, attendance tracking, or messaging.
 
 ## Requirements
 
@@ -66,12 +66,26 @@ To connect Supabase later:
 2. Apply `supabase/migrations/001_initial_schema.sql`.
 3. Add the values from Supabase to `.env.local`.
 4. Replace the mock auth functions in `src/lib/auth.ts` with Supabase Auth.
-5. Replace mock data reads in `src/lib/mock-data.ts` with typed Supabase queries.
+5. Replace mock data reads in `src/lib/mock-data.ts` and gradebook operations in `src/lib/gradebook.ts` with typed Supabase queries.
 6. Route sensitive mutations through `src/lib/audit.ts` so they create records in `audit_logs`.
 
-## Phase 2 Direction
+## Phase 2 Gradebook
 
-Phase 2 should replace the browser mock auth with Supabase Auth, connect the admin setup pages to Postgres CRUD operations, persist student applications and review status changes, add row-level security policies, and write audit log rows for sensitive mutations.
+Phase 2 adds teacher grade encoding and curriculum-driven CSV import:
+
+- Teachers see assigned sections and subjects from teacher assignments.
+- Teachers manually save grades only for assigned section, subject, school year, and open grading period combinations.
+- CSV templates are generated from the selected teacher assignment, subject, section, and grading period.
+- CSV uploads show a validation preview before saving.
+- CSV imports are rejected if headers, student membership, subject, grading period, grade values, duplicates, authorization, or open-period rules fail.
+- Students can view only their own grades.
+- Admins can view grade records across sections and subjects with read-only filters.
+
+Grade and import data are still mocked locally for now, with logic isolated in `src/lib/gradebook.ts`.
+
+## Phase 3 Direction
+
+Phase 3 should replace the browser mock auth with Supabase Auth, connect admin setup pages and gradebook workflows to Postgres CRUD operations, add row-level security policies, and persist audit logs server-side.
 
 ## Project Structure
 

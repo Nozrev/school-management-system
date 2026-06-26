@@ -18,8 +18,11 @@ Major school-owned tables include `school_id`: users, students, teachers, school
 - `teacher_assignments` - teacher, section, subject, curriculum, and school year links.
 - `grading_periods` - grading windows.
 - `student_grades` - grade records by student, subject, period, and assignment.
+- `grade_imports` - CSV import history for successful teacher grade imports.
 - `payments` - billing/payment records.
 - `payment_proofs` - uploaded proof metadata.
 - `audit_logs` - sensitive action history.
 
 Student registration statuses are `pending`, `for_review`, `accepted`, `enrolled`, `rejected`, and `archived`.
+
+Phase 2 adds a unique grade identity across `student_id`, `subject_id`, `grading_period_id`, and `school_year_id` so authorized teachers update the existing grade row instead of creating duplicates.

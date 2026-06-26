@@ -31,6 +31,122 @@ export type SetupRecord = {
   description?: string;
 };
 
+export type SchoolYear = SetupRecord & {
+  starts_on?: string;
+  ends_on?: string;
+};
+
+export type GradeLevel = SetupRecord & {
+  sort_order: number;
+};
+
+export type Section = SetupRecord & {
+  school_year_id: string;
+  grade_level_id: string;
+  adviser_teacher_id?: string;
+};
+
+export type Subject = SetupRecord & {
+  code: string;
+};
+
+export type CurriculumItem = SetupRecord & {
+  school_year_id: string;
+  grade_level_id: string;
+  subject_id: string;
+};
+
+export type Teacher = {
+  id: string;
+  school_id: string;
+  user_id: string;
+  employee_number: string;
+  full_name: string;
+};
+
+export type Student = {
+  id: string;
+  school_id: string;
+  user_id?: string;
+  student_number: string;
+  full_name: string;
+  email: string;
+  school_year_id: string;
+  grade_level_id: string;
+  section_id: string;
+  status: "enrolled" | "archived";
+};
+
+export type GradingPeriod = SetupRecord & {
+  school_year_id: string;
+  sort_order: number;
+  is_open: boolean;
+};
+
+export type TeacherAssignment = SetupRecord & {
+  school_year_id: string;
+  teacher_id: string;
+  section_id: string;
+  subject_id: string;
+  curriculum_id: string;
+};
+
+export type StudentGrade = {
+  id: string;
+  school_id: string;
+  student_id: string;
+  school_year_id: string;
+  grading_period_id: string;
+  subject_id: string;
+  teacher_assignment_id: string;
+  teacher_id: string;
+  grade: number;
+  remarks?: string;
+  status: "draft" | "submitted";
+  updated_at: string;
+};
+
+export type GradeImportHistory = {
+  id: string;
+  school_id: string;
+  teacher_id: string;
+  teacher_assignment_id: string;
+  grading_period_id: string;
+  imported_count: number;
+  created_at: string;
+  status: "imported" | "rejected";
+};
+
+export type GradebookContext = {
+  assignment: TeacherAssignment;
+  schoolYear: SchoolYear;
+  gradeLevel: GradeLevel;
+  section: Section;
+  subject: Subject;
+  curriculum: CurriculumItem;
+  teacher: Teacher;
+};
+
+export type CsvValidationRow = {
+  rowNumber: number;
+  student_id: string;
+  student_number: string;
+  student_name: string;
+  subject_code: string;
+  subject_name: string;
+  grading_period: string;
+  grade: string;
+  errors: string[];
+};
+
+export type CsvValidationResult = {
+  expectedHeaders: string[];
+  rows: CsvValidationRow[];
+  validRows: CsvValidationRow[];
+  errors: string[];
+  canImport: boolean;
+};
+
 export type StudentApplication = {
   id: string;
   school_id: string;

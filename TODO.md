@@ -18,4 +18,14 @@
 - [ ] Parent role.
 - [ ] Attendance tracking.
 - [ ] Messaging or communication features.
-- [ ] CSV import.
+
+## Phase 2: Teacher Gradebook
+
+- [x] Add assigned class and section view for teachers.
+- [x] Add manual grade entry for assigned section, subject, and open grading period.
+- [x] Generate curriculum-driven CSV templates with one row per student per subject.
+- [x] Validate CSV uploads with row-level errors before import.
+- [x] Detect duplicate CSV student rows.
+- [x] Add grade import history.
+- [x] Add student own-grade viewing.
+- [x] Add admin read-only grade visibility.
