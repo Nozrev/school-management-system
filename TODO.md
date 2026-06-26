@@ -29,3 +29,15 @@
 - [x] Add grade import history.
 - [x] Add student own-grade viewing.
 - [x] Add admin read-only grade visibility.
+
+## Phase 3: Payments And Enrollment
+
+- [x] Add school payment QR management for Admin and SuperAdmin.
+- [x] Add student payment dashboard with QR instructions and proof submission.
+- [x] Add payment proof statuses: pending, approved, rejected.
+- [x] Add payment statuses: unpaid, pending_verification, partially_paid, paid, rejected.
+- [x] Add admin payment proof review with approval and rejection.
+- [x] Add payment amount status recalculation.
+- [x] Keep rejected proofs visible and allow separate follow-up submissions.
+- [x] Add enrollment status review actions.
+- [x] Log QR, proof, payment, and enrollment actions.

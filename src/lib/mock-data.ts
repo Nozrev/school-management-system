@@ -4,7 +4,10 @@ import type {
   GradeImportHistory,
   GradeLevel,
   GradingPeriod,
+  PaymentProof,
+  PaymentRecord,
   School,
+  SchoolPaymentSettings,
   SchoolYear,
   Section,
   Student,
@@ -209,6 +212,62 @@ export const gradeImportHistory: GradeImportHistory[] = [
     imported_count: 2,
     created_at: "2026-06-25T10:10:00Z",
     status: "imported"
+  }
+];
+
+export const schoolPaymentSettings: SchoolPaymentSettings[] = [
+  {
+    school_id: "school-northfield",
+    qr_code_data_url:
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='240'%20viewBox='0%200%20240%20240'%3E%3Crect%20width='240'%20height='240'%20fill='white'/%3E%3Crect%20x='24'%20y='24'%20width='56'%20height='56'%20fill='%2317212b'/%3E%3Crect%20x='160'%20y='24'%20width='56'%20height='56'%20fill='%2317212b'/%3E%3Crect%20x='24'%20y='160'%20width='56'%20height='56'%20fill='%2317212b'/%3E%3Crect%20x='98'%20y='98'%20width='18'%20height='18'%20fill='%232563eb'/%3E%3Crect%20x='124'%20y='98'%20width='18'%20height='18'%20fill='%2317212b'/%3E%3Crect%20x='98'%20y='124'%20width='18'%20height='18'%20fill='%2317212b'/%3E%3Crect%20x='150'%20y='124'%20width='18'%20height='18'%20fill='%232563eb'/%3E%3Crect%20x='124'%20y='150'%20width='18'%20height='18'%20fill='%2317212b'/%3E%3Crect%20x='176'%20y='176'%20width='16'%20height='16'%20fill='%232563eb'/%3E%3C/svg%3E",
+    instructions: "Scan the school QR code, pay the amount due, then upload a screenshot for admin review.",
+    account_name: "Northfield Academy Finance Office",
+    payment_label: "GCash / Maya / Bank Transfer",
+    notes: "Use the student number as the transfer note when possible.",
+    updated_at: "2026-06-25T09:00:00Z",
+    updated_by_user_id: "user-admin"
+  }
+];
+
+export const payments: PaymentRecord[] = [
+  {
+    id: "payment-stu-001-sy-2026",
+    school_id: "school-northfield",
+    student_id: "stu-001",
+    school_year_id: "sy-2026",
+    amount_due: 15000,
+    amount_paid: 0,
+    status: "unpaid",
+    updated_at: "2026-06-25T09:00:00Z"
+  },
+  {
+    id: "payment-stu-002-sy-2026",
+    school_id: "school-northfield",
+    student_id: "stu-002",
+    school_year_id: "sy-2026",
+    amount_due: 15000,
+    amount_paid: 5000,
+    status: "partially_paid",
+    updated_at: "2026-06-25T09:15:00Z"
+  }
+];
+
+export const paymentProofs: PaymentProof[] = [
+  {
+    id: "proof-stu-002-001",
+    school_id: "school-northfield",
+    payment_id: "payment-stu-002-sy-2026",
+    student_id: "stu-002",
+    amount_paid: 5000,
+    reference_number: "MOCK-5000",
+    notes: "Partial payment seed proof.",
+    proof_data_url:
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='480'%20height='300'%20viewBox='0%200%20480%20300'%3E%3Crect%20width='480'%20height='300'%20fill='%23f8fafc'/%3E%3Crect%20x='32'%20y='32'%20width='416'%20height='236'%20rx='8'%20fill='white'%20stroke='%23cbd5e1'/%3E%3Ctext%20x='56'%20y='82'%20font-family='Arial'%20font-size='22'%20font-weight='700'%20fill='%2317212b'%3EPayment%20Proof%3C/text%3E%3Ctext%20x='56'%20y='130'%20font-family='Arial'%20font-size='18'%20fill='%23334155'%3EAmount:%20PHP%205,000%3C/text%3E%3Ctext%20x='56'%20y='170'%20font-family='Arial'%20font-size='18'%20fill='%23334155'%3EReference:%20MOCK-5000%3C/text%3E%3Ctext%20x='56'%20y='220'%20font-family='Arial'%20font-size='14'%20fill='%2364758b'%3ESeeded%20mock%20proof%3C/text%3E%3C/svg%3E",
+    proof_file_name: "seed-proof.svg",
+    status: "approved",
+    submitted_at: "2026-06-25T09:10:00Z",
+    reviewed_at: "2026-06-25T09:15:00Z",
+    reviewed_by_user_id: "user-admin"
   }
 ];
 

@@ -8,6 +8,15 @@ export type StudentStatus =
   | "rejected"
   | "archived";
 
+export type PaymentStatus =
+  | "unpaid"
+  | "pending_verification"
+  | "partially_paid"
+  | "paid"
+  | "rejected";
+
+export type PaymentProofStatus = "pending" | "approved" | "rejected";
+
 export type User = {
   id: string;
   school_id: string | null;
@@ -155,6 +164,54 @@ export type StudentApplication = {
   grade_level_id: string;
   status: StudentStatus;
   submitted_at: string;
+};
+
+export type SchoolPaymentSettings = {
+  school_id: string;
+  qr_code_data_url: string;
+  instructions: string;
+  account_name: string;
+  payment_label: string;
+  notes?: string;
+  updated_at: string;
+  updated_by_user_id: string;
+};
+
+export type PaymentRecord = {
+  id: string;
+  school_id: string;
+  student_id: string;
+  school_year_id: string;
+  amount_due: number;
+  amount_paid: number;
+  status: PaymentStatus;
+  updated_at: string;
+};
+
+export type PaymentProof = {
+  id: string;
+  school_id: string;
+  payment_id: string;
+  student_id: string;
+  amount_paid: number;
+  reference_number?: string;
+  notes?: string;
+  proof_data_url: string;
+  proof_file_name: string;
+  status: PaymentProofStatus;
+  rejection_reason?: string;
+  submitted_at: string;
+  reviewed_at?: string;
+  reviewed_by_user_id?: string;
+};
+
+export type PaymentDisplayRow = {
+  payment: PaymentRecord;
+  student?: Student;
+  schoolYear?: SchoolYear;
+  gradeLevel?: GradeLevel;
+  section?: Section;
+  proofs: PaymentProof[];
 };
 
 export type AuditLog = {

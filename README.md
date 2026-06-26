@@ -6,7 +6,7 @@ Phase 1 is a Next.js foundation for a multi-school management system. It include
 
 The only roles are Student, Teacher, Admin, and SuperAdmin.
 
-Phase 2 intentionally still does not include Parent access, attendance tracking, or messaging.
+Phase 3 intentionally still does not include Parent access, attendance tracking, or messaging.
 
 ## Requirements
 
@@ -83,9 +83,24 @@ Phase 2 adds teacher grade encoding and curriculum-driven CSV import:
 
 Grade and import data are still mocked locally for now, with logic isolated in `src/lib/gradebook.ts`.
 
-## Phase 3 Direction
+## Phase 3 Payments
 
-Phase 3 should replace the browser mock auth with Supabase Auth, connect admin setup pages and gradebook workflows to Postgres CRUD operations, add row-level security policies, and persist audit logs server-side.
+Phase 3 adds the payment workflow:
+
+- Admins and SuperAdmins manage the school payment QR code, account details, instructions, and notes.
+- Students view enrollment and payment status together, scan the QR code, and submit proof with amount, optional reference number, and notes.
+- Payment proof images are stored as browser-local data URLs in mock mode.
+- Admins and SuperAdmins review proofs, approve valid proofs, or reject with a required reason.
+- Payment status is recalculated from approved amount and pending proofs: `unpaid`, `pending_verification`, `partially_paid`, or `paid`.
+- Rejected proofs remain visible to students, and students may submit separate new proofs after rejection.
+- Student registration review now supports enrollment status changes and logs them.
+- QR updates, proof submission, approval, rejection, payment status changes, and enrollment changes are logged.
+
+Payment logic is isolated in `src/lib/payments.ts`. Later, replace local data URL storage with Supabase Storage and store file paths in `payment_proofs.storage_path`.
+
+## Phase 4 Direction
+
+Phase 4 should replace the browser mock auth with Supabase Auth, connect admin setup pages, gradebook workflows, and payment workflows to Postgres CRUD operations, add row-level security policies, and persist audit logs server-side.
 
 ## Project Structure
 

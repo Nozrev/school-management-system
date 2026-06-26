@@ -21,8 +21,11 @@ Major school-owned tables include `school_id`: users, students, teachers, school
 - `grade_imports` - CSV import history for successful teacher grade imports.
 - `payments` - billing/payment records.
 - `payment_proofs` - uploaded proof metadata.
+- `school_payment_settings` - school QR code and payment instruction settings.
 - `audit_logs` - sensitive action history.
 
 Student registration statuses are `pending`, `for_review`, `accepted`, `enrolled`, `rejected`, and `archived`.
 
 Phase 2 adds a unique grade identity across `student_id`, `subject_id`, `grading_period_id`, and `school_year_id` so authorized teachers update the existing grade row instead of creating duplicates.
+
+Phase 3 adds payment workflow fields for `amount_due`, `amount_paid`, proof review metadata, and school-level QR/payment instructions. File data is mocked locally in the app and should later move to Supabase Storage with `payment_proofs.storage_path`.

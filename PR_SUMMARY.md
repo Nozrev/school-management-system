@@ -14,6 +14,10 @@
 - Curriculum-driven CSV template download, upload validation preview, and import flow.
 - Student own-grade viewer and admin read-only grade records page.
 - Grade import history and audit log hooks for grade create/update/import actions.
+- Phase 3 payment QR settings for Admin and SuperAdmin.
+- Student payment dashboard with QR instructions and proof submission.
+- Admin payment proof review with approval, rejection, status updates, and audit logs.
+- Enrollment review actions for accepted, enrolled, rejected, and archived application states.
 
 ## How To Run Locally
 
@@ -38,6 +42,8 @@ npm run check
 - Admin setup records, student applications, teacher assignments, and audit logs are mock arrays.
 - Student registration form submission only updates the local page state.
 - Grade records, CSV import history, and grade audit logs use local storage through `src/lib/gradebook.ts`.
+- Payment QR settings, proof images, payment records, proof review state, and enrollment review state use browser local storage through `src/lib/payments.ts`.
+- Payment proof images are stored as local data URLs in mock mode; later this should move to Supabase Storage.
 - Supabase environment variables are placeholders until a real Supabase project is connected.
 
 ## Testing Notes
@@ -49,8 +55,14 @@ npm run check
 - Verified duplicate CSV student rows are detected.
 - Verified valid CSV preview can be imported.
 - Verified student grade pages only read grades for the current student profile.
+- Verified student payment page does not show another student's payments.
+- Verified student can submit mock proof and pending proof is held for review.
+- Verified admin can approve partial and full payments.
+- Verified admin can reject proof only with a rejection reason.
+- Verified rejected proofs remain visible to the student.
+- Verified payment and QR audit actions appear in audit logs.
 
-## Phase 3 Should Implement Next
+## Phase 4 Should Implement Next
 
 - Supabase Auth integration for the four Phase 1 roles.
 - Database-backed CRUD for admin setup pages.
@@ -58,4 +70,4 @@ npm run check
 - Row-level security policies for school-scoped data.
 - School-aware user provisioning for Admin, Teacher, and Student users.
 - Database-backed grade encoding, CSV import persistence, and server-side audit logging.
-- Payment and payment proof workflows using the existing schema foundation.
+- Supabase Storage-backed payment proof uploads and database-backed payment proof review.

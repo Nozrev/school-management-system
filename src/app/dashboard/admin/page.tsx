@@ -20,6 +20,12 @@ export default function AdminDashboardPage() {
           <Link href="/dashboard/admin/grades" className="rounded-md border border-slate-200 p-4 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
             Grade Records
           </Link>
+          <Link href="/dashboard/admin/payments" className="rounded-md border border-slate-200 p-4 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
+            Payment Review
+          </Link>
+          <Link href="/dashboard/admin/payment-settings" className="rounded-md border border-slate-200 p-4 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
+            Payment QR
+          </Link>
           {setupLinks.map((link) => (
             <Link key={link.href} href={link.href} className="rounded-md border border-slate-200 p-4 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
               {link.label}
