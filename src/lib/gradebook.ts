@@ -191,12 +191,36 @@ export function saveManualGrades({
   const sectionStudents = getStudentsForSection(context.section.id);
   const grades = getAllGrades();
   let savedCount = 0;
+  const validationErrors: string[] = [];
 
   for (const entry of entries) {
     const student = sectionStudents.find((item) => item.id === entry.student_id);
     const gradeValue = Number(entry.grade);
 
-    if (!student || entry.grade.trim() === "" || Number.isNaN(gradeValue) || gradeValue < 0 || gradeValue > 100) {
+    if (!student) {
+      validationErrors.push(`Student ${entry.student_id} does not belong to the selected section.`);
+      continue;
+    }
+
+    if (entry.grade.trim() === "") {
+      continue;
+    }
+
+    if (Number.isNaN(gradeValue) || gradeValue < 0 || gradeValue > 100) {
+      validationErrors.push(`${student.full_name} has an invalid grade. Grades must be numeric values from 0 to 100.`);
+      continue;
+    }
+  }
+
+  if (validationErrors.length > 0) {
+    return { ok: false, message: validationErrors.join(" "), savedCount: 0 };
+  }
+
+  for (const entry of entries) {
+    const student = sectionStudents.find((item) => item.id === entry.student_id);
+    const gradeValue = Number(entry.grade);
+
+    if (!student || entry.grade.trim() === "") {
       continue;
     }
 

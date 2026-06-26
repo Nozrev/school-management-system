@@ -1,8 +1,9 @@
 import { createAuditLog } from "./audit";
-import { gradeLevels, paymentProofs, payments, schoolPaymentSettings, schoolYears, sections, studentApplications, students } from "./mock-data";
+import { gradeLevels, paymentPlans, paymentProofs, payments, schoolPaymentSettings, schoolYears, sections, studentApplications, students } from "./mock-data";
 import type {
   AuditLog,
   PaymentDisplayRow,
+  PaymentPlan,
   PaymentProof,
   PaymentProofStatus,
   PaymentRecord,
@@ -15,6 +16,7 @@ import type {
 
 const SETTINGS_KEY = "sms.schoolPaymentSettings";
 const PAYMENTS_KEY = "sms.payments";
+const PAYMENT_PLANS_KEY = "sms.paymentPlans";
 const PROOFS_KEY = "sms.paymentProofs";
 const APPLICATIONS_KEY = "sms.studentApplications";
 const AUDIT_KEY = "sms.auditLogs";
@@ -54,6 +56,10 @@ function appendAuditLog(log: AuditLog) {
   writeStored(AUDIT_KEY, [log, ...logs]);
 }
 
+function canManagePayments(user: User | null) {
+  return user?.role === "Admin" || user?.role === "SuperAdmin";
+}
+
 export function getStoredPaymentAuditLogs() {
   return readStored<AuditLog>(AUDIT_KEY, []);
 }
@@ -69,6 +75,10 @@ export function updatePaymentSettings({
   user: User;
   settings: Omit<SchoolPaymentSettings, "updated_at" | "updated_by_user_id">;
 }) {
+  if (!canManagePayments(user)) {
+    return undefined;
+  }
+
   const nextSettings: SchoolPaymentSettings = {
     ...settings,
     updated_at: new Date().toISOString(),
@@ -95,7 +105,69 @@ export function updatePaymentSettings({
 }
 
 export function getAllPayments() {
-  return readStored<PaymentRecord>(PAYMENTS_KEY, payments);
+  return readStored<PaymentRecord>(PAYMENTS_KEY, payments).map(normalizePaymentRecord);
+}
+
+export function getPaymentPlans() {
+  return readStored(PAYMENT_PLANS_KEY, paymentPlans);
+}
+
+export function getPaymentPlanById(planId: string) {
+  return getPaymentPlans().find((plan) => plan.id === planId);
+}
+
+export function savePaymentPlan({ user, plan }: { user: User; plan: PaymentPlan }) {
+  if (!canManagePayments(user)) {
+    return { ok: false, message: "Only Admin and SuperAdmin users can manage payment plans." };
+  }
+
+  const plans = getPaymentPlans();
+  const nextPlans = plans.some((item) => item.id === plan.id) ? plans.map((item) => (item.id === plan.id ? plan : item)) : [plan, ...plans];
+  writeStored(PAYMENT_PLANS_KEY, nextPlans);
+  appendAuditLog(
+    createAuditLog({
+      school_id: plan.school_id,
+      actor_user_id: user.id,
+      action: "payment_plan.updated",
+      entity_type: "payment_plan",
+      entity_id: plan.id,
+      metadata: { grade_level_id: plan.grade_level_id, school_year_id: plan.school_year_id, total_amount: String(plan.total_amount) }
+    })
+  );
+
+  return { ok: true, message: "Payment plan saved." };
+}
+
+function getDefaultPaymentPlanId(payment: PaymentRecord) {
+  const student = students.find((item) => item.id === payment.student_id);
+
+  if (!student) {
+    return paymentPlans[0]?.id ?? "";
+  }
+
+  return (
+    getPaymentPlans().find((plan) => plan.school_year_id === payment.school_year_id && plan.grade_level_id === student.grade_level_id && plan.status === "active")?.id ??
+    getPaymentPlans().find((plan) => plan.school_year_id === payment.school_year_id && plan.grade_level_id === student.grade_level_id)?.id ??
+    paymentPlans[0]?.id ??
+    ""
+  );
+}
+
+function normalizePaymentRecord(payment: PaymentRecord) {
+  if (payment.payment_plan_id) {
+    return payment;
+  }
+
+  return {
+    ...payment,
+    payment_plan_id: getDefaultPaymentPlanId(payment)
+  };
+}
+
+export function calculateAssessedAmount(payment: PaymentRecord) {
+  const plan = getPaymentPlanById(payment.payment_plan_id);
+  const total = plan?.total_amount ?? payment.amount_due;
+  return Math.max(total - (payment.discount_amount ?? 0), 0);
 }
 
 export function getAllProofs() {
@@ -133,10 +205,11 @@ export function getStudentPaymentBundle(user: User | null) {
     return undefined;
   }
 
-  const payment = getPaymentForStudent(student.id);
+  const rawPayment = getPaymentForStudent(student.id);
+  const payment = rawPayment ? { ...rawPayment, amount_due: calculateAssessedAmount(rawPayment) } : undefined;
   const proofs = payment ? getAllProofs().filter((proof) => proof.payment_id === payment.id && proof.student_id === student.id) : [];
 
-  return { student, payment, proofs, settings: getPaymentSettings(student.school_id) };
+  return { student, payment, paymentPlan: payment ? getPaymentPlanById(payment.payment_plan_id) : undefined, proofs, settings: getPaymentSettings(student.school_id) };
 }
 
 export function submitPaymentProof({
@@ -156,6 +229,10 @@ export function submitPaymentProof({
 }) {
   const bundle = getStudentPaymentBundle(user);
   const amount = Number(amountPaid);
+
+  if (user.role !== "Student") {
+    return { ok: false, message: "Only students can submit payment proofs." };
+  }
 
   if (!bundle?.payment) {
     return { ok: false, message: "No payment record was found for this student." };
@@ -229,8 +306,9 @@ export function updatePaymentRecordStatus(paymentId: string, actorUserId: string
   const approvedAmount = proofsForPayment.filter((proof) => proof.status === "approved").reduce((sum, proof) => sum + proof.amount_paid, 0);
   const nextPayment: PaymentRecord = {
     ...payment,
+    amount_due: calculateAssessedAmount(payment),
     amount_paid: approvedAmount,
-    status: calculatePaymentStatus(payment.amount_due, approvedAmount, hasPendingProof),
+    status: calculatePaymentStatus(calculateAssessedAmount(payment), approvedAmount, hasPendingProof),
     updated_at: new Date().toISOString()
   };
 
@@ -249,6 +327,10 @@ export function reviewPaymentProof({
   decision: Extract<PaymentProofStatus, "approved" | "rejected">;
   rejectionReason?: string;
 }) {
+  if (!canManagePayments(user)) {
+    return { ok: false, message: "Only Admin and SuperAdmin users can review payment proofs." };
+  }
+
   const proof = getAllProofs().find((item) => item.id === proofId);
 
   if (!proof) {
@@ -262,6 +344,10 @@ export function reviewPaymentProof({
 
   if (decision === "rejected" && !rejectionReason?.trim()) {
     return { ok: false, message: "Rejection reason is required." };
+  }
+
+  if (proof.status !== "pending") {
+    return { ok: false, message: "Only pending proofs can be reviewed." };
   }
 
   const reviewedProof: PaymentProof = {
@@ -293,13 +379,15 @@ export function reviewPaymentProof({
 
 export function getPaymentDisplayRows(): PaymentDisplayRow[] {
   return getAllPayments().map((payment) => {
+    const assessedPayment = { ...payment, amount_due: calculateAssessedAmount(payment) };
     const student = students.find((item) => item.id === payment.student_id);
     const schoolYear = schoolYears.find((item) => item.id === payment.school_year_id);
     const gradeLevel = student ? gradeLevels.find((item) => item.id === student.grade_level_id) : undefined;
     const section = student ? sections.find((item) => item.id === student.section_id) : undefined;
+    const paymentPlan = getPaymentPlanById(payment.payment_plan_id);
     const proofs = getAllProofs().filter((proof) => proof.payment_id === payment.id);
 
-    return { payment, student, schoolYear, gradeLevel, section, proofs };
+    return { payment: assessedPayment, student, schoolYear, gradeLevel, section, paymentPlan, proofs };
   });
 }
 
@@ -316,6 +404,10 @@ export function updateApplicationStatus({
   applicationId: string;
   status: StudentStatus;
 }) {
+  if (!canManagePayments(user)) {
+    return { ok: false, message: "Only Admin and SuperAdmin users can update enrollment status." };
+  }
+
   const applications = getApplications();
   const application = applications.find((item) => item.id === applicationId);
 

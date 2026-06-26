@@ -35,8 +35,10 @@ export function getNavigation(role: UserRole) {
       ...base,
       ...setupLinks,
       { href: "/dashboard/admin/grades", label: "Grade Records", icon: ClipboardCheck },
+      { href: "/dashboard/admin/payment-plans", label: "Tuition Setup", icon: CreditCard },
       { href: "/dashboard/admin/payments", label: "Payment Review", icon: CreditCard },
       { href: "/dashboard/admin/payment-settings", label: "Payment QR", icon: QrCode },
+      { href: "/dashboard/admin/students", label: "Students", icon: Users },
       { href: "/dashboard/admin/students/review", label: "Student Review", icon: ListChecks },
       { href: "/dashboard/admin/audit-logs", label: "Audit Logs", icon: ScrollText }
     ];
@@ -46,6 +48,7 @@ export function getNavigation(role: UserRole) {
     return [
       ...base,
       { href: "/dashboard/superadmin", label: "Schools", icon: ShieldCheck },
+      { href: "/dashboard/admin/payment-plans", label: "Tuition Setup", icon: CreditCard },
       { href: "/dashboard/admin/payments", label: "Payment Review", icon: CreditCard },
       { href: "/dashboard/admin/payment-settings", label: "Payment QR", icon: QrCode },
       { href: "/dashboard/admin/audit-logs", label: "Audit Logs", icon: ScrollText }

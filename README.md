@@ -93,6 +93,7 @@ Grade and import data are still mocked locally for now, with logic isolated in `
 
 Phase 3 adds the payment workflow:
 
+- Admins and SuperAdmins configure tuition/payment plans by school year and grade level.
 - Admins and SuperAdmins manage the school payment QR code, account details, instructions, and notes.
 - Students view enrollment and payment status together, scan the QR code, and submit proof with amount, optional reference number, and notes.
 - Payment proof images are stored as browser-local data URLs in mock mode.
@@ -102,7 +103,7 @@ Phase 3 adds the payment workflow:
 - Student registration review now supports enrollment status changes and logs them.
 - QR updates, proof submission, approval, rejection, payment status changes, and enrollment changes are logged.
 
-Payment logic is isolated in `src/lib/payments.ts`. Later, replace local data URL storage with Supabase Storage and store file paths in `payment_proofs.storage_path`.
+Payment logic is isolated in `src/lib/payments.ts`. Payment amounts now come from grade-level payment plans instead of fixed student amounts. Later, replace local data URL storage with Supabase Storage and store file paths in `payment_proofs.storage_path`.
 
 ## Phase 4 Direction
 

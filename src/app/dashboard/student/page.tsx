@@ -1,11 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { gradingPeriods } from "@/lib/mock-data";
+import { getCurrentUser } from "@/lib/auth";
 import { getStudentEnrollmentSummary } from "@/lib/payments";
 
 export default function StudentDashboardPage() {
-  const summary = getStudentEnrollmentSummary(null);
+  const summary = getStudentEnrollmentSummary(getCurrentUser());
 
   return (
     <div className="space-y-6">

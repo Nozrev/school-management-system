@@ -1,5 +1,13 @@
 import { clsx } from "clsx";
 
+export function formatStatusLabel(status: string) {
+  return status
+    .replaceAll("_", " ")
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
 export function StatusBadge({ status }: { status: string }) {
   return (
     <span
@@ -10,7 +18,7 @@ export function StatusBadge({ status }: { status: string }) {
         ["rejected", "archived"].includes(status) && "bg-slate-200 text-slate-700"
       )}
     >
-      {status.replaceAll("_", " ")}
+      {formatStatusLabel(status)}
     </span>
   );
 }

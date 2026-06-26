@@ -16,6 +16,7 @@ export type PaymentStatus =
   | "rejected";
 
 export type PaymentProofStatus = "pending" | "approved" | "rejected";
+export type PaymentPlanType = "full" | "quarterly" | "monthly" | "custom";
 
 export type User = {
   id: string;
@@ -162,8 +163,33 @@ export type StudentApplication = {
   student_name: string;
   email: string;
   grade_level_id: string;
+  school_year_id?: string;
+  section_id?: string;
+  payment_plan_id?: string;
+  discount_amount?: number;
+  discount_reason?: string;
   status: StudentStatus;
   submitted_at: string;
+};
+
+export type PaymentPlanInstallment = {
+  label: string;
+  amount: number;
+  due_date?: string;
+};
+
+export type PaymentPlan = {
+  id: string;
+  school_id: string;
+  school_year_id: string;
+  grade_level_id: string;
+  name: string;
+  plan_type: PaymentPlanType;
+  total_amount: number;
+  downpayment_amount?: number;
+  installments: PaymentPlanInstallment[];
+  notes?: string;
+  status: "active" | "draft" | "archived";
 };
 
 export type SchoolPaymentSettings = {
@@ -182,6 +208,9 @@ export type PaymentRecord = {
   school_id: string;
   student_id: string;
   school_year_id: string;
+  payment_plan_id: string;
+  discount_amount?: number;
+  discount_reason?: string;
   amount_due: number;
   amount_paid: number;
   status: PaymentStatus;
@@ -211,6 +240,7 @@ export type PaymentDisplayRow = {
   schoolYear?: SchoolYear;
   gradeLevel?: GradeLevel;
   section?: Section;
+  paymentPlan?: PaymentPlan;
   proofs: PaymentProof[];
 };
 

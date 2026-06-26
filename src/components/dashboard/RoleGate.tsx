@@ -14,7 +14,7 @@ export function RoleGate({
 }) {
   const router = useRouter();
   const user = getCurrentUser();
-  const isAllowed = user ? allowedRoles.includes(user.role) : false;
+  const isAllowed = user ? user.role === "SuperAdmin" || allowedRoles.includes(user.role) : false;
 
   useEffect(() => {
     if (!user) {

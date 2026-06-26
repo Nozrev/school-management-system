@@ -40,7 +40,7 @@ export function PaymentSettingsClient() {
         notes
       }
     });
-    setMessage(`Payment QR settings saved at ${saved.updated_at}.`);
+    setMessage(saved ? `Payment QR settings saved at ${saved.updated_at}.` : "Only Admin and SuperAdmin users can update payment settings.");
   }
 
   return (

@@ -4,6 +4,7 @@ import type {
   GradeImportHistory,
   GradeLevel,
   GradingPeriod,
+  PaymentPlan,
   PaymentProof,
   PaymentRecord,
   School,
@@ -229,13 +230,61 @@ export const schoolPaymentSettings: SchoolPaymentSettings[] = [
   }
 ];
 
+export const paymentPlans: PaymentPlan[] = [
+  {
+    id: "plan-g7-full-2026",
+    school_id: "school-northfield",
+    school_year_id: "sy-2026",
+    grade_level_id: "grade-7",
+    name: "Grade 7 Full Payment",
+    plan_type: "full",
+    total_amount: 15000,
+    downpayment_amount: 15000,
+    installments: [{ label: "Full payment", amount: 15000, due_date: "2026-06-30" }],
+    notes: "One-time payment for Grade 7 students.",
+    status: "active"
+  },
+  {
+    id: "plan-g7-quarterly-2026",
+    school_id: "school-northfield",
+    school_year_id: "sy-2026",
+    grade_level_id: "grade-7",
+    name: "Grade 7 Quarterly",
+    plan_type: "quarterly",
+    total_amount: 16000,
+    downpayment_amount: 4000,
+    installments: [
+      { label: "Quarter 1", amount: 4000, due_date: "2026-06-30" },
+      { label: "Quarter 2", amount: 4000, due_date: "2026-09-30" },
+      { label: "Quarter 3", amount: 4000, due_date: "2026-12-15" },
+      { label: "Quarter 4", amount: 4000, due_date: "2027-03-15" }
+    ],
+    notes: "Quarterly plan includes processing fee.",
+    status: "active"
+  },
+  {
+    id: "plan-g8-full-2026",
+    school_id: "school-northfield",
+    school_year_id: "sy-2026",
+    grade_level_id: "grade-8",
+    name: "Grade 8 Full Payment",
+    plan_type: "full",
+    total_amount: 17000,
+    downpayment_amount: 17000,
+    installments: [{ label: "Full payment", amount: 17000, due_date: "2026-06-30" }],
+    notes: "One-time payment for Grade 8 students.",
+    status: "active"
+  }
+];
+
 export const payments: PaymentRecord[] = [
   {
     id: "payment-stu-001-sy-2026",
     school_id: "school-northfield",
     student_id: "stu-001",
     school_year_id: "sy-2026",
-    amount_due: 15000,
+    payment_plan_id: "plan-g7-full-2026",
+    amount_due: 0,
     amount_paid: 0,
     status: "unpaid",
     updated_at: "2026-06-25T09:00:00Z"
@@ -245,7 +294,10 @@ export const payments: PaymentRecord[] = [
     school_id: "school-northfield",
     student_id: "stu-002",
     school_year_id: "sy-2026",
-    amount_due: 15000,
+    payment_plan_id: "plan-g7-quarterly-2026",
+    discount_amount: 1000,
+    discount_reason: "Early enrollment discount",
+    amount_due: 0,
     amount_paid: 5000,
     status: "partially_paid",
     updated_at: "2026-06-25T09:15:00Z"

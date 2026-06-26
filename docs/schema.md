@@ -22,6 +22,7 @@ Major school-owned tables include `school_id`: users, students, teachers, school
 - `payments` - billing/payment records.
 - `payment_proofs` - uploaded proof metadata.
 - `school_payment_settings` - school QR code and payment instruction settings.
+- `payment_plans` - school-year and grade-level tuition/payment setup records.
 - `audit_logs` - sensitive action history.
 
 Student registration statuses are `pending`, `for_review`, `accepted`, `enrolled`, `rejected`, and `archived`.
@@ -29,3 +30,15 @@ Student registration statuses are `pending`, `for_review`, `accepted`, `enrolled
 Phase 2 adds a unique grade identity across `student_id`, `subject_id`, `grading_period_id`, and `school_year_id` so authorized teachers update the existing grade row instead of creating duplicates.
 
 Phase 3 adds payment workflow fields for `amount_due`, `amount_paid`, proof review metadata, and school-level QR/payment instructions. File data is mocked locally in the app and should later move to Supabase Storage with `payment_proofs.storage_path`.
+
+The current billing direction is setup-driven: payment amounts should come from `payment_plans` by school year, grade level, and selected plan, then student billing applies optional discounts to calculate the assessed amount.
+
+Future clearance planning should add:
+
+- `clearance_departments`
+- `clearance_templates`
+- `student_clearances`
+- `student_clearance_items`
+- `graduation_records`
+
+Clearance should be completed before a student can be marked graduation-approved.

@@ -1,3 +1,6 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 import type { SetupRecord } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
@@ -13,6 +16,16 @@ export function SetupTable({
   description: string;
   records: SetupRecord[];
 }) {
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("all");
+  const filteredRecords = useMemo(() => {
+    const term = search.trim().toLowerCase();
+
+    return records.filter((record) => {
+      return (!term || record.name.toLowerCase().includes(term) || record.description?.toLowerCase().includes(term)) && (status === "all" || record.status === status);
+    });
+  }, [records, search, status]);
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -25,6 +38,21 @@ export function SetupTable({
           </Button>
         }
       />
+      <section className="grid gap-4 rounded-md border border-slate-200 bg-white p-4 md:grid-cols-2">
+        <label className="block">
+          <span className="text-sm font-medium text-slate-700">Search</span>
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name or notes" className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
+        </label>
+        <label className="block">
+          <span className="text-sm font-medium text-slate-700">Status</span>
+          <select value={status} onChange={(event) => setStatus(event.target.value)} className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm">
+            <option value="all">All</option>
+            <option value="active">Active</option>
+            <option value="draft">Draft</option>
+            <option value="archived">Archived</option>
+          </select>
+        </label>
+      </section>
       <div className="overflow-hidden rounded-md border border-slate-200 bg-white">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200">
@@ -37,7 +65,7 @@ export function SetupTable({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {records.map((record) => (
+              {filteredRecords.map((record) => (
                 <tr key={record.id}>
                   <td className="px-4 py-3 text-sm font-medium text-ink">{record.name}</td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={record.status} /></td>

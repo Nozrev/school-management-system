@@ -57,7 +57,7 @@ export function StudentPaymentClient() {
   return (
     <div className="space-y-6">
       <PageHeader title="Payments" description="View your payment status, scan the school QR code, and submit proof for admin review." />
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid gap-4 md:grid-cols-4">
         <div className="rounded-md border border-slate-200 bg-white p-5">
           <p className="text-sm font-medium text-slate-500">Enrollment</p>
           <div className="mt-3"><StatusBadge status={summary.enrollmentStatus} /></div>
@@ -69,6 +69,11 @@ export function StudentPaymentClient() {
         <div className="rounded-md border border-slate-200 bg-white p-5">
           <p className="text-sm font-medium text-slate-500">Amount paid</p>
           <p className="mt-2 text-2xl font-semibold text-ink">PHP {bundle.payment.amount_paid.toLocaleString()} / {bundle.payment.amount_due.toLocaleString()}</p>
+        </div>
+        <div className="rounded-md border border-slate-200 bg-white p-5">
+          <p className="text-sm font-medium text-slate-500">Balance</p>
+          <p className="mt-2 text-2xl font-semibold text-ink">PHP {Math.max(bundle.payment.amount_due - bundle.payment.amount_paid, 0).toLocaleString()}</p>
+          <p className="mt-2 text-xs text-slate-500">{bundle.paymentPlan?.name ?? "No payment plan selected"}</p>
         </div>
       </section>
 
@@ -121,7 +126,8 @@ export function StudentPaymentClient() {
 
       <section className="overflow-hidden rounded-md border border-slate-200 bg-white">
         <div className="border-b border-slate-200 p-5">
-          <h2 className="text-lg font-semibold text-ink">Submitted Proofs</h2>
+          <h2 className="text-lg font-semibold text-ink">Payment Ledger</h2>
+          <p className="mt-1 text-sm text-slate-600">All submitted proofs remain visible, including pending, approved, and rejected submissions.</p>
         </div>
         {bundle.proofs.length === 0 ? (
           <p className="p-5 text-sm text-slate-600">No payment proofs have been submitted yet.</p>

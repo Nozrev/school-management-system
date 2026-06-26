@@ -37,6 +37,8 @@ Registration
 
 Important note: uploading payment proof does not automatically enroll the student. Enrollment remains an admin approval step.
 
+Payment amounts are based on the grade-level payment plan selected by the school, not a fixed amount typed directly into the student record.
+
 ## 4. Continuing Student Journey
 
 1. The admin opens a new school year.
@@ -146,6 +148,7 @@ The current demo includes:
 - CSV grade upload and validation.
 - Student grade viewing.
 - Payment QR and payment proof workflow.
+- Tuition and payment plan setup by grade level.
 - Admin payment review.
 - Audit logs.
 - Role-based access.

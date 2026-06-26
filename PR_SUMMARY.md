@@ -15,10 +15,12 @@
 - Student own-grade viewer and admin read-only grade records page.
 - Grade import history and audit log hooks for grade create/update/import actions.
 - Phase 3 payment QR settings for Admin and SuperAdmin.
+- Tuition and fee setup by school year, grade level, and payment plan.
 - Student payment dashboard with QR instructions and proof submission.
 - Admin payment proof review with approval, rejection, status updates, and audit logs.
 - Enrollment review actions for accepted, enrolled, rejected, and archived application states.
 - Client-facing student journey document for school decision-makers.
+- Search/filter controls for admin setup, student review, student directory, payment review, grade records, and audit logs.
 
 ## How To Run Locally
 
@@ -44,6 +46,7 @@ npm run check
 - Student registration form submission only updates the local page state.
 - Grade records, CSV import history, and grade audit logs use local storage through `src/lib/gradebook.ts`.
 - Payment QR settings, proof images, payment records, proof review state, and enrollment review state use browser local storage through `src/lib/payments.ts`.
+- Payment plans are mocked locally and drive student assessed balances by school year and grade level.
 - Payment proof images are stored as local data URLs in mock mode; later this should move to Supabase Storage.
 - Supabase environment variables are placeholders until a real Supabase project is connected.
 
@@ -62,6 +65,7 @@ npm run check
 - Verified admin can reject proof only with a rejection reason.
 - Verified rejected proofs remain visible to the student.
 - Verified payment and QR audit actions appear in audit logs.
+- Verified payment setup replaced the fixed per-student demo amount with configurable payment plans.
 
 ## Phase 4 Should Implement Next
 
