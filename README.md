@@ -8,6 +8,11 @@ The only roles are Student, Teacher, Admin, and SuperAdmin.
 
 Phase 1 intentionally does not include Parent access, attendance tracking, messaging, or CSV import.
 
+## Requirements
+
+- Node.js 20 or newer.
+- npm 10 or newer.
+
 ## Run Locally
 
 1. Install dependencies:
@@ -29,6 +34,16 @@ Phase 1 intentionally does not include Parent access, attendance tracking, messa
    ```
 
 4. Open http://localhost:3000.
+
+## Validate Changes
+
+Run the full local check before opening or updating a PR:
+
+```bash
+npm run check
+```
+
+This runs TypeScript, ESLint, and a production build.
 
 ## Mock Login Accounts
 
@@ -53,6 +68,10 @@ To connect Supabase later:
 4. Replace the mock auth functions in `src/lib/auth.ts` with Supabase Auth.
 5. Replace mock data reads in `src/lib/mock-data.ts` with typed Supabase queries.
 6. Route sensitive mutations through `src/lib/audit.ts` so they create records in `audit_logs`.
+
+## Phase 2 Direction
+
+Phase 2 should replace the browser mock auth with Supabase Auth, connect the admin setup pages to Postgres CRUD operations, persist student applications and review status changes, add row-level security policies, and write audit log rows for sensitive mutations.
 
 ## Project Structure
 
